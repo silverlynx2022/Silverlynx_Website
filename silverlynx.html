@@ -1,0 +1,1648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Silver Lynx — The Desire to Innovate</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=DM+Sans:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #080808;
+    --bg2: #0f0f0f;
+    --bg3: #161616;
+    --silver: #c8cdd4;
+    --silver-bright: #e8ecf0;
+    --silver-dim: #6b7280;
+    --accent: #a8b5c0;
+    --gold: #c9a96e;
+    --white: #f5f5f5;
+    --border: rgba(200,205,212,0.12);
+    --border-bright: rgba(200,205,212,0.25);
+    --font-display: 'Cormorant Garamond', serif;
+    --font-body: 'DM Sans', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--silver);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.35;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.25rem 4rem;
+    background: rgba(8,8,8,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s ease;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+  }
+
+  .logo-badge {
+    width: 44px;
+    height: 44px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .logo-badge svg { width: 100%; height: 100%; }
+
+  .logo-text {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--silver-bright);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--silver-dim);
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    cursor: pointer;
+  }
+
+  .nav-links a:hover, .nav-links a.active { color: var(--silver-bright); }
+
+  .nav-cta {
+    background: transparent;
+    border: 1px solid var(--border-bright);
+    color: var(--silver-bright) !important;
+    padding: 0.5rem 1.25rem;
+    border-radius: 2px;
+    transition: all 0.2s !important;
+  }
+
+  .nav-cta:hover {
+    background: var(--silver-bright) !important;
+    color: var(--bg) !important;
+  }
+
+  /* ── SECTIONS ── */
+  section { display: none; }
+  section.active { display: block; }
+
+  /* ── HOME PAGE ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 8rem 4rem 4rem;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(200,205,212,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200,205,212,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(168,181,192,0.06) 0%, transparent 70%);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse 6s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: translate(-50%,-50%) scale(1); opacity: 0.6; }
+    50% { transform: translate(-50%,-50%) scale(1.15); opacity: 1; }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 900px;
+  }
+
+  .hero-tag {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--silver-dim);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 300;
+    line-height: 1.0;
+    color: var(--silver-bright);
+    letter-spacing: -0.02em;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .hero-title em {
+    font-style: italic;
+    font-weight: 200;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--silver-dim);
+    max-width: 560px;
+    margin: 0 auto 3rem;
+    line-height: 1.7;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--silver-bright);
+    color: var(--bg);
+    border: none;
+    padding: 0.85rem 2rem;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  .btn-primary:hover { background: var(--white); transform: translateY(-1px); }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: transparent;
+    color: var(--silver);
+    border: 1px solid var(--border-bright);
+    padding: 0.85rem 2rem;
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  .btn-outline:hover { border-color: var(--silver); color: var(--silver-bright); }
+
+  /* CLASSY SPOTLIGHT */
+  .classy-spotlight {
+    padding: 7rem 4rem;
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .spotlight-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  h2.section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 400;
+    color: var(--silver-bright);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-body {
+    color: var(--silver-dim);
+    font-weight: 300;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+
+  .classy-visual {
+    position: relative;
+  }
+
+  .classy-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .classy-card::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: -1px; right: -1px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .classy-app-name {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: var(--silver-bright);
+    margin-bottom: 0.25rem;
+  }
+
+  .classy-tagline {
+    font-size: 0.8rem;
+    color: var(--gold);
+    font-family: var(--font-mono);
+    letter-spacing: 0.1em;
+    margin-bottom: 2rem;
+  }
+
+  .feature-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .chip {
+    background: rgba(200,205,212,0.06);
+    border: 1px solid var(--border);
+    color: var(--silver);
+    font-size: 0.75rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 100px;
+    font-family: var(--font-mono);
+  }
+
+  /* HOME STATS */
+  .home-stats {
+    padding: 5rem 4rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stat-item { text-align: center; }
+
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--silver-bright);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--silver-dim);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-family: var(--font-mono);
+  }
+
+  /* ── SERVICES PAGE ── */
+  .page-hero {
+    padding: 10rem 4rem 5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .page-hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--border-bright), transparent);
+  }
+
+  .page-title {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 300;
+    color: var(--silver-bright);
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+  }
+
+  .page-sub {
+    color: var(--silver-dim);
+    font-size: 1rem;
+    max-width: 500px;
+    margin: 0 auto;
+    font-weight: 300;
+  }
+
+  .services-section {
+    padding: 5rem 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .services-divider {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .services-divider h3 {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 400;
+    color: var(--silver-bright);
+    white-space: nowrap;
+  }
+
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 5rem;
+  }
+
+  .service-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2rem;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card:hover {
+    border-color: var(--border-bright);
+    transform: translateY(-3px);
+  }
+
+  .service-card:hover::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  }
+
+  .service-icon {
+    width: 44px;
+    height: 44px;
+    background: rgba(200,205,212,0.06);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+    font-size: 1.2rem;
+  }
+
+  .service-card h4 {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: var(--silver-bright);
+    margin-bottom: 0.75rem;
+  }
+
+  .service-card p {
+    font-size: 0.875rem;
+    color: var(--silver-dim);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .service-badge {
+    display: inline-block;
+    margin-top: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(201,169,110,0.3);
+    padding: 0.25rem 0.6rem;
+    border-radius: 2px;
+  }
+
+  /* Deploy Card */
+  .deploy-banner {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 3rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 2rem;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .deploy-banner::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: -1px; right: -1px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--silver), transparent);
+  }
+
+  .deploy-info h3 {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 400;
+    color: var(--silver-bright);
+    margin-bottom: 0.75rem;
+  }
+
+  .deploy-info p {
+    color: var(--silver-dim);
+    font-size: 0.9rem;
+    line-height: 1.7;
+    font-weight: 300;
+    max-width: 560px;
+  }
+
+  .deploy-tags {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 1.25rem;
+  }
+
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--silver);
+    background: rgba(200,205,212,0.07);
+    border: 1px solid var(--border);
+    padding: 0.3rem 0.75rem;
+    border-radius: 2px;
+  }
+
+  .discount-badge {
+    text-align: center;
+    min-width: 140px;
+  }
+
+  .discount-num {
+    font-family: var(--font-display);
+    font-size: 4rem;
+    font-weight: 300;
+    color: var(--gold);
+    line-height: 1;
+  }
+
+  .discount-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--silver-dim);
+    margin-top: 0.25rem;
+  }
+
+  /* ── PRODUCT PAGE ── */
+  .product-hero {
+    padding: 10rem 4rem 6rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .problem-solution {
+    padding: 5rem 4rem;
+    background: var(--bg2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .ps-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .ps-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    margin-top: 3rem;
+  }
+
+  .ps-card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2.5rem;
+  }
+
+  .ps-card-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .ps-card.problem .ps-card-label { color: #c0747a; }
+  .ps-card.solution .ps-card-label { color: #74c0a8; }
+
+  .ps-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .ps-list li {
+    display: flex;
+    gap: 0.75rem;
+    font-size: 0.875rem;
+    color: var(--silver-dim);
+    line-height: 1.5;
+  }
+
+  .ps-list li::before {
+    content: '';
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    margin-top: 0.55rem;
+    flex-shrink: 0;
+  }
+
+  .ps-card.problem .ps-list li::before { background: #c0747a; }
+  .ps-card.solution .ps-list li::before { background: #74c0a8; }
+
+  .features-showcase {
+    padding: 5rem 4rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .feature-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2rem;
+    transition: all 0.3s;
+  }
+
+  .feature-card:hover {
+    border-color: var(--border-bright);
+    background: var(--bg3);
+  }
+
+  .feature-num {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: rgba(200,205,212,0.15);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .feature-card h4 {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--silver-bright);
+    margin-bottom: 0.5rem;
+  }
+
+  .feature-card p {
+    font-size: 0.825rem;
+    color: var(--silver-dim);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ── RESOURCES PAGE ── */
+  .resources-grid {
+    padding: 3rem 4rem 5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .resource-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.75rem;
+    transition: all 0.3s;
+  }
+
+  .resource-card:hover {
+    border-color: var(--border-bright);
+    transform: translateY(-2px);
+  }
+
+  .resource-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+  }
+
+  .resource-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--bg);
+    flex-shrink: 0;
+  }
+
+  .avail-badge {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    border-radius: 100px;
+    border: 1px solid;
+  }
+
+  .avail-immediate { color: #74c0a8; border-color: rgba(116,192,168,0.35); background: rgba(116,192,168,0.07); }
+  .avail-2weeks { color: #c0b474; border-color: rgba(192,180,116,0.35); background: rgba(192,180,116,0.07); }
+  .avail-month { color: #c0747a; border-color: rgba(192,116,122,0.35); background: rgba(192,116,122,0.07); }
+
+  .resource-name {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--silver-bright);
+    margin-bottom: 0.25rem;
+  }
+
+  .resource-role {
+    font-size: 0.75rem;
+    color: var(--silver-dim);
+    font-family: var(--font-mono);
+    letter-spacing: 0.05em;
+    margin-bottom: 1rem;
+  }
+
+  .tech-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .tech-tag {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    background: rgba(200,205,212,0.05);
+    border: 1px solid var(--border);
+    color: var(--silver);
+    padding: 0.2rem 0.55rem;
+    border-radius: 2px;
+  }
+
+  .hire-btn {
+    width: 100%;
+    background: transparent;
+    border: 1px solid var(--border-bright);
+    color: var(--silver);
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.6rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .hire-btn:hover { background: var(--silver-bright); color: var(--bg); border-color: transparent; }
+
+  /* ── CONTACT PAGE ── */
+  .contact-layout {
+    padding: 3rem 4rem 5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .contact-info h3 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--silver-bright);
+    margin-bottom: 0.5rem;
+  }
+
+  .contact-info p {
+    font-size: 0.875rem;
+    color: var(--silver-dim);
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+  }
+
+  .contact-detail {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-detail-icon {
+    width: 36px;
+    height: 36px;
+    background: rgba(200,205,212,0.06);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+
+  .contact-detail-text span {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--silver-dim);
+    margin-bottom: 0.25rem;
+  }
+
+  .contact-detail-text strong {
+    font-weight: 400;
+    font-size: 0.9rem;
+    color: var(--silver-bright);
+  }
+
+  /* FORM */
+  .contact-form {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2.5rem;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .form-group {
+    margin-bottom: 1.25rem;
+  }
+
+  .form-group label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--silver-dim);
+    margin-bottom: 0.5rem;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--silver-bright);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    padding: 0.75rem 1rem;
+    border-radius: 4px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus { border-color: var(--border-bright); }
+
+  .form-group textarea { resize: vertical; min-height: 120px; }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(8px);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--bg2);
+    border: 1px solid var(--border-bright);
+    border-radius: 10px;
+    padding: 3rem;
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+  }
+
+  .modal::before {
+    content: '';
+    position: absolute;
+    top: -1px; left: -1px; right: -1px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    background: none;
+    border: none;
+    color: var(--silver-dim);
+    font-size: 1.2rem;
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: all 0.2s;
+  }
+
+  .modal-close:hover { color: var(--silver-bright); background: rgba(200,205,212,0.06); }
+
+  .modal h3 {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 400;
+    color: var(--silver-bright);
+    margin-bottom: 0.5rem;
+  }
+
+  .modal p {
+    font-size: 0.85rem;
+    color: var(--silver-dim);
+    margin-bottom: 1.75rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 3rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-brand {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: var(--silver-dim);
+  }
+
+  .footer-copy {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    color: var(--silver-dim);
+    opacity: 0.5;
+  }
+
+  /* ── UTILS ── */
+  .mx-auto { margin-left: auto; margin-right: auto; }
+  .text-center { text-align: center; }
+  .mt-3 { margin-top: 3rem; }
+
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+    margin: 3rem 0;
+  }
+
+  /* Quantum exploring card */
+  .exploring-card {
+    background: var(--bg2);
+    border: 1px dashed var(--border-bright);
+    border-radius: 8px;
+    padding: 2.5rem;
+    margin-top: 1.5rem;
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .exploring-icon { font-size: 2rem; }
+
+  .exploring-card h4 {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--silver-bright);
+    margin-bottom: 0.5rem;
+  }
+
+  .exploring-card p {
+    font-size: 0.85rem;
+    color: var(--silver-dim);
+    font-weight: 300;
+  }
+
+  /* ── Scrollbar ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 7rem 1.5rem 3rem; }
+    .hero-title { font-size: 3rem; }
+    .spotlight-inner, .product-hero, .ps-grid, .contact-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+    .features-grid { grid-template-columns: 1fr 1fr; }
+    .home-stats { grid-template-columns: repeat(2, 1fr); padding: 3rem 1.5rem; }
+    .services-section, .resources-grid, .features-showcase { padding: 3rem 1.5rem; }
+    .deploy-banner { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+    .classy-spotlight, .problem-solution { padding: 4rem 1.5rem; }
+    .contact-layout { padding: 3rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#" onclick="showPage('home')">
+    <div class="logo-badge">
+      <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="22" cy="22" r="20.5" stroke="#c8cdd4" stroke-width="1"/>
+        <path d="M 4 30 A 20.5 20.5 0 0 1 40 30" stroke="#c8cdd4" stroke-width="0.8" fill="none"/>
+        <text font-family="Cormorant Garamond, serif" font-size="6.5" font-weight="700" fill="#c8cdd4" text-anchor="middle">
+          <textPath href="#arc-path" startOffset="50%">THE DESIRE TO INNOVATE</textPath>
+        </text>
+        <defs>
+          <path id="arc-path" d="M 4.5 18 A 18 18 0 0 1 39.5 18"/>
+        </defs>
+        <text x="22" y="24" text-anchor="middle" font-family="Cormorant Garamond, serif" font-size="7" font-weight="700" fill="#e8ecf0" letter-spacing="1">SL</text>
+      </svg>
+    </div>
+    <span class="logo-text">Silver Lynx</span>
+  </a>
+  <ul class="nav-links">
+    <li><a onclick="showPage('home')" id="nav-home" class="active">Home</a></li>
+    <li><a onclick="showPage('services')" id="nav-services">Services</a></li>
+    <li><a onclick="showPage('product')" id="nav-product">Product</a></li>
+    <li><a onclick="showPage('resources')" id="nav-resources">Resources</a></li>
+    <li><a onclick="showPage('contact')" id="nav-contact" class="nav-cta">Contact Us</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════════════════════════════ HOME ═══════════════════════════════ -->
+<section id="page-home" class="active">
+  <div class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <p class="hero-tag">// Ambattur · Chennai · The World</p>
+      <h1 class="hero-title">We Build<br/><em>Intelligence</em><br/>Into Everything</h1>
+      <p class="hero-sub">Silver Lynx engineers AI-native products, custom LLMs, and intelligent automation — deployed by world-class experts, anywhere on earth.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="showPage('services')">Explore Services</button>
+        <button class="btn-outline" onclick="showPage('contact')">Get in Touch</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="home-stats">
+    <div class="stat-item">
+      <div class="stat-num">40+</div>
+      <div class="stat-label">AI Projects Delivered</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">24/7</div>
+      <div class="stat-label">Global Coverage</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">2</div>
+      <div class="stat-label">Continents. India & US</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">50%</div>
+      <div class="stat-label">Off for New Clients</div>
+    </div>
+  </div>
+
+  <!-- Classy Spotlight -->
+  <div class="classy-spotlight">
+    <div class="spotlight-inner">
+      <div>
+        <p class="section-label">// Our Flagship Product</p>
+        <h2 class="section-title">Meet Classy — The School Communication Platform</h2>
+        <p class="section-body">Classy reimagines how schools, teachers, students, and parents connect. Built by Silver Lynx, it brings together attendance, messaging, timetables, and fee management into one seamless AI-native experience.</p>
+        <div style="display:flex; gap:1rem; flex-wrap:wrap;">
+          <a href="https://www.classyapp.in" target="_blank" class="btn-primary">Visit Classy ↗</a>
+          <button class="btn-outline" onclick="showPage('product')">See Features</button>
+        </div>
+      </div>
+      <div class="classy-visual">
+        <div class="classy-card">
+          <div class="classy-app-name">Classy</div>
+          <div class="classy-tagline">// School Communication, Reimagined</div>
+          <div class="feature-chips">
+            <span class="chip">Attendance</span>
+            <span class="chip">Messaging</span>
+            <span class="chip">Timetables</span>
+            <span class="chip">Fee Mgmt</span>
+            <span class="chip">AI Insights</span>
+            <span class="chip">Parent Portal</span>
+            <span class="chip">Announcements</span>
+            <span class="chip">Progress Reports</span>
+          </div>
+          <div style="margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-family:var(--font-mono); font-size:0.6rem; letter-spacing:0.15em; text-transform:uppercase; color:var(--silver-dim); margin-bottom:0.25rem;">Available On</div>
+              <div style="color:var(--silver-bright); font-size:0.875rem;">iOS · Android · Web</div>
+            </div>
+            <a href="https://www.classyapp.in" target="_blank" style="font-family:var(--font-mono); font-size:0.7rem; color:var(--gold); text-decoration:none; letter-spacing:0.1em;">classyapp.in ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ SERVICES ═══════════════════════════════ -->
+<section id="page-services">
+  <div class="page-hero">
+    <p class="section-label">// What We Do</p>
+    <h1 class="page-title">Services Built<br/>for the AI Era</h1>
+    <p class="page-sub">From custom LLMs to on-site expert deployment — we cover the full spectrum of intelligent engineering.</p>
+  </div>
+
+  <div class="services-section">
+    <div class="services-divider">
+      <h3>We Build</h3>
+      <div class="divider-line"></div>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🧠</div>
+        <h4>Custom LLMs</h4>
+        <p>We design, fine-tune, and deploy large language models tailored to your domain — from legal and healthcare to finance and education.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🤖</div>
+        <h4>AI Agents</h4>
+        <p>Autonomous agents that think, decide, and act. We build multi-step agentic systems capable of complex reasoning and real-world task execution.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">⚙️</div>
+        <h4>AI-Powered Automation</h4>
+        <p>Replace repetitive workflows with intelligent automation. We integrate AI into your pipelines to cut costs, boost accuracy, and free your team.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📱</div>
+        <h4>AI-Native Apps</h4>
+        <p>Mobile and web applications built AI-first — not AI-bolted-on. Every UX decision is informed by intelligence, from onboarding to core features.</p>
+      </div>
+    </div>
+
+    <!-- Quantum Exploring -->
+    <div class="exploring-card">
+      <div class="exploring-icon">⚛️</div>
+      <div>
+        <h4>Quantum Computing & Advanced Data Storage</h4>
+        <p>We are actively exploring partnerships in quantum computing and next-generation data storage infrastructure. Early-stage collaboration opportunities are open — reach out if you're building in this space.</p>
+        <div style="margin-top:0.75rem;">
+          <span class="service-badge">Exploring Partnerships</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="services-divider">
+      <h3>We Deploy</h3>
+      <div class="divider-line"></div>
+    </div>
+
+    <div class="deploy-banner">
+      <div class="deploy-info">
+        <h3>Expert Deployment at Your Projects</h3>
+        <p>Send a Silver Lynx expert directly into your project. We embed our engineers, AI specialists, and architects into your team — and get things done. Available across all timezones, working on your terms.</p>
+        <div class="deploy-tags">
+          <span class="tag">🌏 Remote — Anywhere in the World</span>
+          <span class="tag">🇮🇳 Onsite — India</span>
+          <span class="tag">🇺🇸 Onsite — United States</span>
+        </div>
+        <div style="margin-top:1.5rem;">
+          <button class="btn-primary" onclick="showPage('contact')">Talk to Us</button>
+        </div>
+      </div>
+      <div class="discount-badge">
+        <div class="discount-num">50%</div>
+        <div class="discount-label">Discount for<br/>New Clients</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ PRODUCT ═══════════════════════════════ -->
+<section id="page-product">
+  <div style="padding: 10rem 4rem 3rem; max-width:1100px; margin:0 auto; text-align:center;">
+    <p class="section-label">// Silver Lynx Product</p>
+    <h1 class="page-title" style="font-size:clamp(3rem,6vw,5rem);">Introducing<br/><span style="font-style:italic; color:var(--gold);">Classy</span></h1>
+    <p class="page-sub" style="max-width:600px; margin:0 auto 2rem;">The school communication platform built to close the gap between classrooms, administration, and homes — powered by AI from the ground up.</p>
+    <a href="https://www.classyapp.in" target="_blank" class="btn-primary">Visit classyapp.in ↗</a>
+  </div>
+
+  <!-- Problem / Solution -->
+  <div class="problem-solution">
+    <div class="ps-inner">
+      <p class="section-label" style="text-align:center;">// Why Classy Exists</p>
+      <h2 class="section-title" style="text-align:center; max-width:600px; margin:0 auto;">Schools Have a Communication Problem</h2>
+      <div class="ps-grid">
+        <div class="ps-card problem">
+          <div class="ps-card-label">The Problem</div>
+          <ul class="ps-list">
+            <li>Parents have no real-time visibility into their child's school day</li>
+            <li>Teachers juggle WhatsApp groups, manual registers, and paper notes</li>
+            <li>Fee collection is chaotic and error-prone with no central tracking</li>
+            <li>Announcements get lost in notification overload</li>
+            <li>Student progress is only reviewed during parent-teacher meetings</li>
+          </ul>
+        </div>
+        <div class="ps-card solution">
+          <div class="ps-card-label">The Classy Solution</div>
+          <ul class="ps-list">
+            <li>One platform connecting teachers, parents, and administrators</li>
+            <li>Digital attendance with instant parent notifications</li>
+            <li>Integrated fee management and payment tracking</li>
+            <li>Smart announcements that reach the right people</li>
+            <li>AI-powered progress insights available anytime</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Features -->
+  <div class="features-showcase">
+    <p class="section-label">// Core Features</p>
+    <h2 class="section-title">Everything a School Needs</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-num">01</div>
+        <h4>Smart Attendance</h4>
+        <p>Teachers mark attendance in seconds. Parents get an instant push notification. No registers, no calls, no confusion.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-num">02</div>
+        <h4>Seamless Messaging</h4>
+        <p>Direct, structured messaging between teachers and parents — organised by subject, class, or student. No more WhatsApp chaos.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-num">03</div>
+        <h4>Timetable Management</h4>
+        <p>Dynamic timetables that update in real time. Substitutions, schedule changes, and exam schedules are instantly visible.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-num">04</div>
+        <h4>Fee & Payments</h4>
+        <p>Digital fee collection, receipt generation, overdue reminders, and payment history — all in one dashboard.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-num">05</div>
+        <h4>AI Progress Reports</h4>
+        <p>Automated, AI-generated progress summaries that give parents and teachers a meaningful view of each student's growth.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-num">06</div>
+        <h4>School Announcements</h4>
+        <p>Broadcast to the right audience — class, grade, or school-wide. With read receipts so nothing is ever missed.</p>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:3rem;">
+      <a href="https://www.classyapp.in" target="_blank" class="btn-primary">Explore Classy in Detail ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ RESOURCES ═══════════════════════════════ -->
+<section id="page-resources">
+  <div class="page-hero">
+    <p class="section-label">// Our Talent Pool</p>
+    <h1 class="page-title">Hire World-Class<br/>AI Engineers</h1>
+    <p class="page-sub">Vetted experts ready to embed in your team. Remote or onsite. Available now.</p>
+  </div>
+
+  <div class="resources-grid">
+    <!-- Resource 1 -->
+    <div class="resource-card">
+      <div class="resource-header">
+        <div class="resource-avatar" style="background:linear-gradient(135deg,#a8b5c0,#6b7280);">AR</div>
+        <span class="avail-badge avail-immediate">Immediate</span>
+      </div>
+      <div class="resource-name">Arjun Ramesh</div>
+      <div class="resource-role">Senior AI/ML Engineer</div>
+      <div class="tech-tags">
+        <span class="tech-tag">Python</span><span class="tech-tag">LangChain</span><span class="tech-tag">PyTorch</span><span class="tech-tag">FastAPI</span><span class="tech-tag">AWS</span>
+      </div>
+      <button class="hire-btn" onclick="openHireModal('Arjun Ramesh')">Start Hiring</button>
+    </div>
+
+    <!-- Resource 2 -->
+    <div class="resource-card">
+      <div class="resource-header">
+        <div class="resource-avatar" style="background:linear-gradient(135deg,#c9a96e,#8b6914);">PS</div>
+        <span class="avail-badge avail-immediate">Immediate</span>
+      </div>
+      <div class="resource-name">Priya Sundaram</div>
+      <div class="resource-role">Full-Stack AI Developer</div>
+      <div class="tech-tags">
+        <span class="tech-tag">React</span><span class="tech-tag">Node.js</span><span class="tech-tag">OpenAI API</span><span class="tech-tag">TypeScript</span><span class="tech-tag">PostgreSQL</span>
+      </div>
+      <button class="hire-btn" onclick="openHireModal('Priya Sundaram')">Start Hiring</button>
+    </div>
+
+    <!-- Resource 3 -->
+    <div class="resource-card">
+      <div class="resource-header">
+        <div class="resource-avatar" style="background:linear-gradient(135deg,#74c0a8,#2d7a60);">KV</div>
+        <span class="avail-badge avail-2weeks">2 Weeks</span>
+      </div>
+      <div class="resource-name">Karthik Venkat</div>
+      <div class="resource-role">LLM Fine-tuning Specialist</div>
+      <div class="tech-tags">
+        <span class="tech-tag">Hugging Face</span><span class="tech-tag">LoRA</span><span class="tech-tag">RLHF</span><span class="tech-tag">CUDA</span><span class="tech-tag">GCP</span>
+      </div>
+      <button class="hire-btn" onclick="openHireModal('Karthik Venkat')">Start Hiring</button>
+    </div>
+
+    <!-- Resource 4 -->
+    <div class="resource-card">
+      <div class="resource-header">
+        <div class="resource-avatar" style="background:linear-gradient(135deg,#c08080,#7a2d2d);">MD</div>
+        <span class="avail-badge avail-2weeks">2 Weeks</span>
+      </div>
+      <div class="resource-name">Meera Devi</div>
+      <div class="resource-role">AI Product Engineer</div>
+      <div class="tech-tags">
+        <span class="tech-tag">Flutter</span><span class="tech-tag">Firebase</span><span class="tech-tag">Python</span><span class="tech-tag">TensorFlow Lite</span>
+      </div>
+      <button class="hire-btn" onclick="openHireModal('Meera Devi')">Start Hiring</button>
+    </div>
+
+    <!-- Resource 5 -->
+    <div class="resource-card">
+      <div class="resource-header">
+        <div class="resource-avatar" style="background:linear-gradient(135deg,#b0a8d0,#5a4e8a);">RS</div>
+        <span class="avail-badge avail-immediate">Immediate</span>
+      </div>
+      <div class="resource-name">Rohit Singh</div>
+      <div class="resource-role">AI Automation Architect</div>
+      <div class="tech-tags">
+        <span class="tech-tag">n8n</span><span class="tech-tag">Make</span><span class="tech-tag">LangGraph</span><span class="tech-tag">CrewAI</span><span class="tech-tag">Docker</span>
+      </div>
+      <button class="hire-btn" onclick="openHireModal('Rohit Singh')">Start Hiring</button>
+    </div>
+
+    <!-- Resource 6 -->
+    <div class="resource-card">
+      <div class="resource-header">
+        <div class="resource-avatar" style="background:linear-gradient(135deg,#d4a8a8,#8a4040);">AN</div>
+        <span class="avail-badge avail-month">~1 Month</span>
+      </div>
+      <div class="resource-name">Ananya Nair</div>
+      <div class="resource-role">Backend & Infra Engineer</div>
+      <div class="tech-tags">
+        <span class="tech-tag">Go</span><span class="tech-tag">Kubernetes</span><span class="tech-tag">Kafka</span><span class="tech-tag">Azure</span><span class="tech-tag">Terraform</span>
+      </div>
+      <button class="hire-btn" onclick="openHireModal('Ananya Nair')">Start Hiring</button>
+    </div>
+
+    <!-- Resource 7 -->
+    <div class="resource-card">
+      <div class="resource-header">
+        <div class="resource-avatar" style="background:linear-gradient(135deg,#a8c8d4,#2d6a7a);">VP</div>
+        <span class="avail-badge avail-2weeks">2 Weeks</span>
+      </div>
+      <div class="resource-name">Vivek Pillai</div>
+      <div class="resource-role">Data Scientist & NLP Lead</div>
+      <div class="tech-tags">
+        <span class="tech-tag">spaCy</span><span class="tech-tag">BERT</span><span class="tech-tag">Spark</span><span class="tech-tag">Databricks</span><span class="tech-tag">Python</span>
+      </div>
+      <button class="hire-btn" onclick="openHireModal('Vivek Pillai')">Start Hiring</button>
+    </div>
+
+    <!-- Resource 8 -->
+    <div class="resource-card">
+      <div class="resource-header">
+        <div class="resource-avatar" style="background:linear-gradient(135deg,#c4d4a8,#5a7a2d);">LK</div>
+        <span class="avail-badge avail-immediate">Immediate</span>
+      </div>
+      <div class="resource-name">Lakshmi Kumar</div>
+      <div class="resource-role">AI-Native Mobile Developer</div>
+      <div class="tech-tags">
+        <span class="tech-tag">React Native</span><span class="tech-tag">Swift</span><span class="tech-tag">CoreML</span><span class="tech-tag">Expo</span>
+      </div>
+      <button class="hire-btn" onclick="openHireModal('Lakshmi Kumar')">Start Hiring</button>
+    </div>
+
+    <!-- Resource 9 -->
+    <div class="resource-card">
+      <div class="resource-header">
+        <div class="resource-avatar" style="background:linear-gradient(135deg,#d4c8a8,#7a6a2d);">SM</div>
+        <span class="avail-badge avail-month">~1 Month</span>
+      </div>
+      <div class="resource-name">Sanjay Mohan</div>
+      <div class="resource-role">Agentic Systems Engineer</div>
+      <div class="tech-tags">
+        <span class="tech-tag">AutoGen</span><span class="tech-tag">LangGraph</span><span class="tech-tag">Redis</span><span class="tech-tag">FastAPI</span><span class="tech-tag">Pinecone</span>
+      </div>
+      <button class="hire-btn" onclick="openHireModal('Sanjay Mohan')">Start Hiring</button>
+    </div>
+
+    <!-- Resource 10 -->
+    <div class="resource-card">
+      <div class="resource-header">
+        <div class="resource-avatar" style="background:linear-gradient(135deg,#c8a8d4,#6a2d7a);">DT</div>
+        <span class="avail-badge avail-2weeks">2 Weeks</span>
+      </div>
+      <div class="resource-name">Divya Thomas</div>
+      <div class="resource-role">AI Frontend Architect</div>
+      <div class="tech-tags">
+        <span class="tech-tag">Next.js</span><span class="tech-tag">React</span><span class="tech-tag">Vercel AI SDK</span><span class="tech-tag">Tailwind</span><span class="tech-tag">GraphQL</span>
+      </div>
+      <button class="hire-btn" onclick="openHireModal('Divya Thomas')">Start Hiring</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ CONTACT ═══════════════════════════════ -->
+<section id="page-contact">
+  <div class="page-hero">
+    <p class="section-label">// Reach Out</p>
+    <h1 class="page-title">Let's Build<br/>Something Great</h1>
+    <p class="page-sub">Whether you have a project, a question, or just want to explore — we're one message away.</p>
+  </div>
+
+  <div class="contact-layout">
+    <div class="contact-info">
+      <h3>Get in Touch</h3>
+      <p>Our team is distributed across timezones and ready to connect at your convenience.</p>
+
+      <div class="contact-detail">
+        <div class="contact-detail-icon">✉</div>
+        <div class="contact-detail-text">
+          <span>Email</span>
+          <strong>contact@silverlynx.in</strong>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📍</div>
+        <div class="contact-detail-text">
+          <span>Office</span>
+          <strong>Mogappair East, Chennai — 600 037</strong>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <div class="contact-detail-icon">🌐</div>
+        <div class="contact-detail-text">
+          <span>Operations</span>
+          <strong>India & United States · Remote Worldwide</strong>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <div class="contact-detail-icon">⏱</div>
+        <div class="contact-detail-text">
+          <span>Response Time</span>
+          <strong>Within 24 Hours</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <h3 style="font-family:var(--font-display); font-size:1.5rem; font-weight:400; color:var(--silver-bright); margin-bottom:0.25rem;">Send a Message</h3>
+      <p style="font-size:0.8rem; color:var(--silver-dim); margin-bottom:1.75rem;">We'll get back to you within 24 hours.</p>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" placeholder="Your name"/>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="you@company.com"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Phone / WhatsApp</label>
+        <input type="text" placeholder="+91 or +1"/>
+      </div>
+      <div class="form-group">
+        <label>Subject</label>
+        <input type="text" placeholder="e.g. AI Agent Development, Resource Hiring"/>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Tell us about your project or requirement..."></textarea>
+      </div>
+      <button class="btn-primary" style="width:100%; justify-content:center;">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ FOOTER ═══════════════════════════════ -->
+<footer>
+  <div class="footer-brand">Silver Lynx · The Desire to Innovate</div>
+  <div class="footer-copy">© 2025 Silver Lynx. All rights reserved. · contact@silverlynx.in</div>
+</footer>
+
+<!-- ═══════════════════════════════ HIRE MODAL ═══════════════════════════════ -->
+<div class="modal-overlay" id="hire-modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeHireModal()">✕</button>
+    <h3>Start Hiring</h3>
+    <p id="modal-resource-name" style="color:var(--gold); font-family:var(--font-mono); font-size:0.75rem; letter-spacing:0.1em; margin-bottom:1.25rem;"></p>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="Full name"/>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="you@company.com"/>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Contact / WhatsApp</label>
+      <input type="text" placeholder="+91 or +1"/>
+    </div>
+    <div class="form-group">
+      <label>Tell us about your requirement</label>
+      <textarea placeholder="Describe your project, timeline, and what you're looking for..."></textarea>
+    </div>
+    <button class="btn-primary" style="width:100%; justify-content:center;" onclick="closeHireModal()">Submit Request →</button>
+  </div>
+</div>
+
+<script>
+  function showPage(page) {
+    document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+    document.getElementById('page-' + page).classList.add('active');
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    const navEl = document.getElementById('nav-' + page);
+    if (navEl) navEl.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function openHireModal(name) {
+    document.getElementById('modal-resource-name').textContent = '// Enquiring about: ' + name;
+    document.getElementById('hire-modal').classList.add('open');
+  }
+
+  function closeHireModal() {
+    document.getElementById('hire-modal').classList.remove('open');
+  }
+
+  document.getElementById('hire-modal').addEventListener('click', function(e) {
+    if (e.target === this) closeHireModal();
+  });
+</script>
+</body>
+</html>
